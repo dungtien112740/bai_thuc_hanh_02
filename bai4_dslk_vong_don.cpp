@@ -36,13 +36,12 @@ void insert_Head(LList *L, Data x)
     	if(emptyList(*L)){
     			L->pHead = pp;
     			L->pTail = pp;
-    			pp->link = pp; 
     		}  	
         else {
     		pp->link = L->pHead;
     		L->pHead = pp;
-    		L->pTail->link = L->pHead;
     		}
+    	L->pTail->link = L->pHead;
     	L->spt++;
     }
 ///////////////////////////////////////
@@ -60,8 +59,8 @@ void insert_Tail(LList *L, Data x)
         else {
         	L->pTail->link = pp;
         	L->pTail = pp;
-        	pp->link = L->pHead;
     		}
+    	L->pTail->link=L->pHead;
     	L->spt++;
     }
 ///////////////////////////////////////
@@ -73,8 +72,10 @@ void insert_After(LList *L, Node *q, Data x)
     	pp->infor = x;
     	pp->link = q->link;
     	q->link = pp;
-    	if (L->pTail == q) L->pTail = pp;
-    	L->pTail->link = L->pHead;
+    	if (L->pTail == q){
+			L->pTail = pp;
+    		L->pTail->link = L->pHead;
+    	}
     	L->spt++;
     }
 ///////////////////////////////////////
@@ -101,7 +102,7 @@ void del_Head(LList *L)
 			}
 			else{
     			L->pHead = pp->link;
-    			L->pTail->link = L->pHead;
+				L->pTail->link = L->pHead;
 			}
 			free(pp);
 			L->spt--;
@@ -115,10 +116,12 @@ void del_After(LList *L, Node *q)
     	else{
     		if (L->pHead == L->pTail) return;
     		pp = q->link;
-    		if (q->link == L->pTail) L->pTail = q;
+    		if (q->link == L->pTail){
+				L->pTail = q;
+				L->pTail->link = L->pHead;
+			}
     		q->link = pp->link;
     		free(pp);
-    		L->pTail->link = L->pHead;
     		L->spt--;
 		}
     }
